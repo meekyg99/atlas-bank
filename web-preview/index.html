@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta name="theme-color" content="#0d2f7a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Chase" />
+    <title>Chase - Digital Banking</title>
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/darhndmms/image/upload/v1771652385/images_ymupdp.png" />
+    <link rel="apple-touch-icon" href="https://res.cloudinary.com/darhndmms/image/upload/v1771652385/images_ymupdp.png" />
+    <meta property="og:image" content="https://res.cloudinary.com/darhndmms/image/upload/v1771652385/images_ymupdp.png" />
+    <meta property="og:title" content="Chase - Digital Banking" />
+    <meta property="og:description" content="Manage your accounts, cards, and transfers with Chase." />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- App Header (hidden on auth screens via JS) -->
+      <header class="app-header" id="app-header">
+        <img class="logo" src="https://res.cloudinary.com/darhndmms/image/upload/v1771652385/images_ymupdp.png" alt="Chase logo" />
+        <div style="flex:1">
+          <h1>Chase</h1>
+          <p class="subtitle">Digital Banking</p>
+        </div>
+        <button id="btn-signout" class="signout-btn" title="Sign out">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2h5a2 2 0 012 2v1"/></svg>
+        </button>
+      </header>
+
+      <!-- ===== LOGIN ===== -->
+      <main id="screen-login" class="screen active">
+        <div class="auth-logo-area">
+          <img class="auth-logo" src="https://res.cloudinary.com/darhndmms/image/upload/v1771652385/images_ymupdp.png" alt="Chase" />
+          <h2 class="auth-title">Welcome back</h2>
+          <p class="muted">Sign in to your Chase account</p>
+        </div>
+        <label>Email</label>
+        <input id="email" type="email" placeholder="name@example.com" />
+        <label>Password</label>
+        <input id="password" type="password" placeholder="••••••••" />
+        <div class="row-mini">
+          <label class="check-row"><input type="checkbox" checked /> Remember me</label>
+          <a href="#" class="link">Forgot password?</a>
+        </div>
+        <button id="btn-signin" class="primary">Sign In</button>
+        <p class="center muted" style="margin-top:14px">Don't have an account? <a href="#" class="link">Create one</a></p>
+      </main>
+
+      <!-- ===== MFA ===== -->
+      <main id="screen-mfa" class="screen">
+        <div class="auth-logo-area">
+          <div class="mfa-icon">🔐</div>
+          <h2 class="auth-title">Verify your identity</h2>
+          <p class="muted">Enter the 6-digit code we sent to your device.</p>
+        </div>
+        <div class="otp-row">
+          <input class="otp-input" maxlength="1" inputmode="numeric" />
+          <input class="otp-input" maxlength="1" inputmode="numeric" />
+          <input class="otp-input" maxlength="1" inputmode="numeric" />
+          <input class="otp-input" maxlength="1" inputmode="numeric" />
+          <input class="otp-input" maxlength="1" inputmode="numeric" />
+          <input class="otp-input" maxlength="1" inputmode="numeric" />
+        </div>
+        <button id="btn-verify" class="primary">Verify</button>
+        <p class="center muted" style="margin-top:12px">Didn't get a code? <a href="#" class="link">Resend</a></p>
+      </main>
+
+      <!-- ===== HOME ===== -->
+      <main id="screen-home" class="screen">
+        <p class="greeting" id="greeting">Good morning, Shagufta 👋</p>
+
+        <!-- Hero balance card -->
+        <div class="hero-card">
+          <div class="hero-top">
+            <div>
+              <p class="hero-label">Total portfolio</p>
+              <h2 class="hero-balance">$1,287,432.89</h2>
+              <div class="hero-delta">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="3"><path d="M18 15l-6-6-6 6"/></svg>
+                <span>+$14,820.50 &nbsp;<span style="opacity:.7">this month</span></span>
+              </div>
+            </div>
+            <div class="hero-badge">PRIVATE</div>
+          </div>
+          <!-- Sparkline SVG (30-day trend) -->
+          <div class="sparkline-wrap">
+            <svg class="sparkline" viewBox="0 0 280 56" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="spark-fill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="rgba(255,255,255,0.22)"/>
+                  <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+                </linearGradient>
+              </defs>
+              <path class="spark-area" d="M0 42 C20 40 30 38 50 30 C70 22 80 28 100 20 C120 12 130 18 150 14 C170 10 180 18 200 12 C220 6 240 10 260 4 L280 4 L280 56 L0 56 Z"/>
+              <path class="spark-line" d="M0 42 C20 40 30 38 50 30 C70 22 80 28 100 20 C120 12 130 18 150 14 C170 10 180 18 200 12 C220 6 240 10 260 4 L280 4"/>
+              <circle class="spark-dot" cx="280" cy="4" r="4"/>
+            </svg>
+            <div class="sparkline-labels">
+              <span>Jan 22</span>
+              <span>Feb 21</span>
+            </div>
+          </div>
+          <div class="hero-accounts-strip">
+            <div class="hero-acct-pill"><span class="hap-dot" style="background:#60a5fa"></span>Checking <strong>$752K</strong></div>
+            <div class="hero-acct-pill"><span class="hap-dot" style="background:#34d399"></span>Savings <strong>$246K</strong></div>
+            <div class="hero-acct-pill"><span class="hap-dot" style="background:#f59e0b"></span>More <strong>+3</strong></div>
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <button class="qa" data-screen="transfer"><svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg><span>Send</span></button>
+          <button class="qa" data-screen="transfer"><svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span>Request</span></button>
+          <button class="qa" data-screen="acct-list"><svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>History</span></button>
+          <button class="qa" data-screen="budget"><svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg><span>Budget</span></button>
+        </div>
+
+        <section class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <h3 style="margin:0">Accounts</h3>
+            <button class="see-all-btn" data-screen="acct-list">See all</button>
+          </div>
+          <div class="acct-row" data-acct="checking"><div class="row-left"><span class="acct-dot" style="background:#60a5fa"></span><div><strong>Checking</strong><span class="row-sub">••••1209</span></div></div><div class="acct-right"><strong>$752,841.33</strong><svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div></div>
+          <div class="acct-row" data-acct="savings"><div class="row-left"><span class="acct-dot" style="background:#34d399"></span><div><strong>Savings</strong><span class="row-sub">••••4421</span></div></div><div class="acct-right"><strong>$245,918.76</strong><svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div></div>
+          <div class="acct-row" data-acct="momentum"><div class="row-left"><span class="acct-dot" style="background:#f59e0b"></span><div><strong>Momentum Savings</strong><span class="row-sub">••••7735</span></div></div><div class="acct-right"><strong>$847.22</strong><svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div></div>
+          <div class="acct-row" data-acct="premium"><div class="row-left"><span class="acct-dot" style="background:#a78bfa"></span><div><strong>Premium Savings</strong><span class="row-sub">••••3382</span></div></div><div class="acct-right"><strong>$612.50</strong><svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div></div>
+          <div class="acct-row" data-acct="money-market"><div class="row-left"><span class="acct-dot" style="background:#fb923c"></span><div><strong>Money Market</strong><span class="row-sub">••••5590</span></div></div><div class="acct-right"><strong>$17,612.50</strong><svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div></div>
+        </section>
+
+        <section class="card">
+          <h3>Recent activity</h3>
+          <div class="row"><div class="row-left"><span class="row-icon tx-income">💼</span><div><strong>Payroll</strong><span class="row-sub">Chase Corp · Yesterday</span></div></div><strong class="plus">+$28,500.00</strong></div>
+          <div class="row"><div class="row-left"><span class="row-icon tx-food">🛒</span><div><strong>Groceries</strong><span class="row-sub">Whole Foods · Today</span></div></div><strong class="minus">-$312.47</strong></div>
+          <div class="row"><div class="row-left"><span class="row-icon tx-home">🏠</span><div><strong>Mortgage Payment</strong><span class="row-sub">Chase Home · Yesterday</span></div></div><strong class="minus">-$4,250.00</strong></div>
+          <div class="row"><div class="row-left"><span class="row-icon tx-util">⚡</span><div><strong>Electric Bill</strong><span class="row-sub">ConEdison · Feb 19</span></div></div><strong class="minus">-$287.03</strong></div>
+        </section>
+
+        <section class="card insight">
+          <div class="insight-row"><span class="row-icon">💡</span><div><h3 style="margin:0">Smart insight</h3><p class="muted">Your dining spend is 14% higher than last month.</p></div></div>
+        </section>
+      </main>
+
+      <!-- ===== ACCOUNTS LIST ===== -->
+      <main id="screen-acct-list" class="screen">
+        <h2 class="screen-title">My Accounts</h2>
+        <p class="muted" style="margin-bottom:8px">Total &mdash; <strong style="color:var(--text)">$1,287,432.89</strong></p>
+
+        <div class="acct-list-group">
+          <p class="date-label" style="margin-bottom:6px">Deposit accounts</p>
+          <section class="card" style="padding:0;overflow:hidden">
+            <div class="acct-list-row" data-acct="checking"><div class="ali-left"><span class="acct-badge" style="background:#dbeafe;color:#1d4ed8">✓</span><div><strong>Chase Total Checking®</strong><span class="row-sub">••••1209</span></div></div><div class="ali-right"><strong>$752,841.33</strong><span class="row-sub">Available</span></div></div>
+            <div class="acct-list-row" data-acct="savings"><div class="ali-left"><span class="acct-badge" style="background:#dcfce7;color:#15803d">✓</span><div><strong>Chase Savings℠</strong><span class="row-sub">••••4421</span></div></div><div class="ali-right"><strong>$245,918.76</strong><span class="row-sub">Available</span></div></div>
+          </section>
+        </div>
+
+        <div class="acct-list-group">
+          <p class="date-label" style="margin-bottom:6px">Premium accounts</p>
+          <section class="card" style="padding:0;overflow:hidden">
+            <div class="acct-list-row" data-acct="momentum"><div class="ali-left"><span class="acct-badge" style="background:#fef3c7;color:#b45309">▲</span><div><strong>Momentum Savings</strong><span class="row-sub">••••7735</span></div></div><div class="ali-right"><strong>$847.22</strong><span class="row-sub">4.20% APY</span></div></div>
+            <div class="acct-list-row" data-acct="premium"><div class="ali-left"><span class="acct-badge" style="background:#ede9fe;color:#7c3aed">★</span><div><strong>Premium Savings</strong><span class="row-sub">••••3382</span></div></div><div class="ali-right"><strong>$612.50</strong><span class="row-sub">4.85% APY</span></div></div>
+            <div class="acct-list-row" data-acct="money-market"><div class="ali-left"><span class="acct-badge" style="background:#ffedd5;color:#c2410c">●</span><div><strong>Money Market</strong><span class="row-sub">••••5590</span></div></div><div class="ali-right"><strong>$17,612.50</strong><span class="row-sub">3.80% APY</span></div></div>
+          </section>
+        </div>
+
+        <button class="secondary" style="margin-top:4px">+ Open new account</button>
+      </main>
+
+      <!-- ===== ACCOUNTS (DETAIL) ===== -->
+      <main id="screen-accounts" class="screen">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+          <button class="back-btn" id="btn-acct-back" title="Back"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M15 19l-7-7 7-7"/></svg></button>
+          <h2 class="screen-title" id="acct-detail-title" style="margin:0">Checking</h2>
+        </div>
+
+        <section class="card">
+          <div class="acct-detail-header">
+            <div>
+              <p class="muted">Available balance</p>
+              <h2 class="balance" id="acct-detail-balance" style="font-size:26px">$752,841.33</h2>
+            </div>
+          </div>
+          <div class="acct-detail-meta">
+            <div class="meta-item">
+              <span class="muted">Account number</span>
+              <div class="meta-value-row">
+                <strong id="acct-detail-number">••••1209</strong>
+                <button class="reveal-btn" id="btn-reveal-acct" title="Show full number">
+                  <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="meta-item">
+              <span class="muted">Routing number</span>
+              <strong id="acct-detail-routing">021000021</strong>
+            </div>
+          </div>
+        </section>
+
+        <h3 style="margin-top:8px">Transaction history</h3>
+        <div id="acct-detail-transactions"></div>
+      </main>
+
+      <!-- ===== TRANSFER ===== -->
+      <main id="screen-transfer" class="screen">
+        <h2 class="screen-title">Send Money</h2>
+
+        <!-- Step 1: Bank & Recipient -->
+        <div id="transfer-step-1">
+          <label>Select bank</label>
+          <div class="bank-select-wrap">
+            <select id="transfer-bank" class="bank-select">
+              <option value="">Choose a bank…</option>
+              <option value="chase">Chase</option>
+              <option value="bofa">Bank of America</option>
+              <option value="wells">Wells Fargo</option>
+              <option value="citi">Citibank</option>
+              <option value="usbank">U.S. Bank</option>
+              <option value="td">TD Bank</option>
+              <option value="pnc">PNC Bank</option>
+              <option value="capital">Capital One</option>
+              <option value="schwab">Charles Schwab</option>
+              <option value="ally">Ally Bank</option>
+              <option value="other">Other / International</option>
+            </select>
+            <svg class="bank-select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+
+          <label>Recipient’s full name</label>
+          <input id="recipient-name" type="text" placeholder="e.g. Jane Doe" />
+
+          <label>Recipient account number</label>
+          <input id="recipient-acct" type="text" placeholder="Enter full account number" inputmode="numeric" />
+
+          <label>Recipient routing number</label>
+          <input id="recipient-routing" type="text" placeholder="9-digit routing number" maxlength="9" inputmode="numeric" />
+
+          <label>Amount (USD)</label>
+          <div class="amount-input-wrap">
+            <span class="currency-sign">$</span>
+            <input id="amount" placeholder="0.00" class="amount-input" inputmode="decimal" />
+          </div>
+
+          <label>Note (optional)</label>
+          <input id="note" placeholder="What’s it for?" />
+
+          <button id="btn-send" class="primary" style="margin-top:16px">Continue →</button>
+        </div>
+
+        <!-- Step 2: Processing / Scheduled confirmation -->
+        <div id="transfer-step-2" class="transfer-confirm" hidden>
+          <div class="tx-confirm-icon">⏳</div>
+          <h3 class="tx-confirm-title">Transfer Scheduled</h3>
+          <p class="tx-confirm-sub">Your transfer is being processed and has been <strong>scheduled</strong>. You will receive a push notification and email confirmation once the funds have been delivered.</p>
+
+          <div class="tx-confirm-card">
+            <div class="tx-row"><span>To</span><strong id="conf-name">—</strong></div>
+            <div class="tx-row"><span>Bank</span><strong id="conf-bank">—</strong></div>
+            <div class="tx-row"><span>Account</span><strong id="conf-acct">—</strong></div>
+            <div class="tx-row"><span>Amount</span><strong id="conf-amount" class="plus">—</strong></div>
+            <div class="tx-row"><span>Status</span><span class="tx-status-badge">⏳ Processing</span></div>
+            <div class="tx-row"><span>Est. arrival</span><strong>1–3 business days</strong></div>
+          </div>
+
+          <button id="btn-new-transfer" class="secondary" style="margin-top:4px">Make another transfer</button>
+          <button class="primary" onclick="show('home')" style="margin-top:6px">Back to home</button>
+        </div>
+      </main>
+
+      <!-- ===== CARDS ===== -->
+      <main id="screen-cards" class="screen">
+        <h2 class="screen-title">My cards</h2>
+
+        <div class="card-visual">
+          <div class="cv-top">
+            <span class="cv-bank">CHASE</span>
+            <svg class="cv-nfc" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="1.5"><path d="M8.5 16.5a5 5 0 010-9M5 19a9 9 0 010-14M12 14.5a1.5 1.5 0 010-5"/></svg>
+          </div>
+          <div class="cv-chip"></div>
+          <div class="cv-pan-row">
+            <span id="card-pan" class="cv-pan">5399 •••• •••• 9012</span>
+            <button id="btn-view-pan" class="cv-eye" title="Show/hide number">
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div class="cv-bottom">
+            <div><span class="cv-label">CARDHOLDER</span><span class="cv-value">SHAGUFTA KHAN</span></div>
+            <div><span class="cv-label">EXPIRES</span><span class="cv-value">12/28</span></div>
+            <div class="cv-network">
+              <svg width="40" height="25" viewBox="0 0 40 25"><circle cx="15" cy="12.5" r="10" fill="#eb001b" opacity=".85"/><circle cx="25" cy="12.5" r="10" fill="#f79e1b" opacity=".85"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="row"><div class="row-left"><span class="row-icon">🟢</span><div><strong>Status</strong></div></div><strong id="card-status">Active</strong></div>
+          <div class="row"><div class="row-left"><span class="row-icon">📊</span><div><strong>Daily limit</strong></div></div><strong>$1,500.00</strong></div>
+          <div class="row"><div class="row-left"><span class="row-icon">💳</span><div><strong>Card type</strong></div></div><strong>Debit</strong></div>
+          <button id="btn-freeze" class="secondary">Freeze / Unfreeze</button>
+        </section>
+
+        <!-- Discover Credit Card -->
+        <p class="date-label" style="margin-top:10px;margin-bottom:6px">Credit cards</p>
+        <div class="card-visual discover-card">
+          <div class="cv-top">
+            <span class="cv-bank" style="letter-spacing:2px;font-size:15px">DISCOVER</span>
+            <svg class="cv-nfc" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="1.5"><path d="M8.5 16.5a5 5 0 010-9M5 19a9 9 0 010-14M12 14.5a1.5 1.5 0 010-5"/></svg>
+          </div>
+          <div class="cv-chip"></div>
+          <div class="cv-pan-row">
+            <span class="cv-pan">6011 •••• •••• 4832</span>
+          </div>
+          <div class="cv-bottom">
+            <div><span class="cv-label">CARDHOLDER</span><span class="cv-value">SHAGUFTA KHAN</span></div>
+            <div><span class="cv-label">EXPIRES</span><span class="cv-value">09/27</span></div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end">
+              <div class="discover-logo">
+                <span>DISCOVER</span>
+                <div class="discover-circle"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="credit-maxed-banner">
+            <span>⚠️ Credit limit reached</span>
+            <strong>$8,500 / $8,500</strong>
+          </div>
+          <div class="credit-bar-wrap">
+            <div class="credit-bar-fill" style="width:100%"></div>
+          </div>
+          <div class="row" style="margin-top:8px"><div class="row-left"><span class="row-icon" style="background:#fef2f2">💳</span><div><strong>Card type</strong></div></div><strong>Credit</strong></div>
+          <div class="row"><div class="row-left"><span class="row-icon" style="background:#fef2f2">🚨</span><div><strong>Status</strong></div></div><strong class="minus">Maxed out</strong></div>
+          <div class="row"><div class="row-left"><span class="row-icon" style="background:#fef3c7">💰</span><div><strong>Min. payment due</strong></div></div><strong class="warn-text">$175.00</strong></div>
+          <div class="row"><div class="row-left"><span class="row-icon" style="background:#dcfce7">🏆</span><div><strong>Cashback earned</strong></div></div><strong class="plus">$342.80</strong></div>
+        </section>
+      </main>
+
+      <!-- ===== BUDGET ===== -->
+      <main id="screen-budget" class="screen">
+        <h2 class="screen-title">Budget</h2>
+
+        <section class="card">
+          <div class="budget-ring-row">
+            <div class="budget-ring">
+              <svg viewBox="0 0 36 36" class="ring-svg">
+                <path class="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                <path class="ring-fill" stroke-dasharray="52, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+              </svg>
+              <div class="ring-center"><strong>52%</strong><span>used</span></div>
+            </div>
+            <div class="budget-summary">
+              <div><span class="muted">Spent</span><strong class="big-num">$1,824</strong></div>
+              <div><span class="muted">Remaining</span><strong class="big-num ok-text">$1,676</strong></div>
+              <div><span class="muted">Budget</span><strong class="big-num">$3,500</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>Spending by category</h3>
+          <div class="cat-row"><span class="cat-dot" style="background:#ef4444"></span><span>Food &amp; Dining</span><strong>$612.40</strong></div>
+          <div class="cat-row"><span class="cat-dot" style="background:#3b82f6"></span><span>Utilities</span><strong>$321.03</strong></div>
+          <div class="cat-row"><span class="cat-dot" style="background:#f59e0b"></span><span>Transport</span><strong>$210.80</strong></div>
+          <div class="cat-row"><span class="cat-dot" style="background:#8b5cf6"></span><span>Shopping</span><strong>$445.12</strong></div>
+          <div class="cat-row"><span class="cat-dot" style="background:#10b981"></span><span>Other</span><strong>$235.15</strong></div>
+        </section>
+      </main>
+
+      <!-- ===== PROFILE ===== -->
+      <main id="screen-profile" class="screen">
+        <!-- Profile hero -->
+        <div class="profile-hero">
+          <div class="profile-avatar">SK</div>
+          <div>
+            <h2 style="font-size:20px;font-weight:800">Shagufta Khan</h2>
+            <p class="muted">shagufta.khan@email.com</p>
+            <span class="profile-tier-badge">Private Client ★</span>
+          </div>
+        </div>
+
+        <!-- Account summary -->
+        <section class="card">
+          <h3>Account summary</h3>
+          <div class="row"><div class="row-left"><span class="row-icon" style="background:#dbeafe">💼</span><div><strong>Member since</strong></div></div><strong>March 2014</strong></div>
+          <div class="row"><div class="row-left"><span class="row-icon" style="background:#dcfce7">🏆</span><div><strong>Rewards points</strong></div></div><strong class="plus">48,320 pts</strong></div>
+          <div class="row"><div class="row-left"><span class="row-icon" style="background:#fef3c7">⭐</span><div><strong>Account tier</strong></div></div><strong>Private Client</strong></div>
+        </section>
+
+        <!-- Settings -->
+        <section class="card">
+          <h3>Preferences</h3>
+          <div class="row setting-row"><div class="row-left"><span class="row-icon">🔔</span><div><strong>Notifications</strong><span class="row-sub">Push &amp; email alerts</span></div></div><label class="toggle"><input type="checkbox" checked id="tog-notif"><span class="slider"></span></label></div>
+          <div class="row setting-row"><div class="row-left"><span class="row-icon">🔒</span><div><strong>Biometric login</strong><span class="row-sub">Face ID / Touch ID</span></div></div><label class="toggle"><input type="checkbox" checked id="tog-bio"><span class="slider"></span></label></div>
+          <div class="row setting-row"><div class="row-left"><span class="row-icon">🌙</span><div><strong>Dark mode</strong><span class="row-sub">System default</span></div></div><label class="toggle"><input type="checkbox" id="tog-dark"><span class="slider"></span></label></div>
+        </section>
+
+        <!-- Security -->
+        <section class="card">
+          <h3>Security</h3>
+          <div class="row pref-row"><div class="row-left"><span class="row-icon" style="background:#fef2f2">🔑</span><div><strong>Change password</strong></div></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
+          <div class="row pref-row"><div class="row-left"><span class="row-icon" style="background:#fef2f2">📱</span><div><strong>Trusted devices</strong><span class="row-sub">2 devices</span></div></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
+          <div class="row pref-row"><div class="row-left"><span class="row-icon" style="background:#fef2f2">🛡️</span><div><strong>Privacy controls</strong></div></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
+        </section>
+
+        <button id="btn-profile-signout" class="signout-full">Sign out</button>
+      </main>
+
+      <!-- ===== TAB BAR ===== -->
+      <nav class="tabs" id="tabs">
+        <button data-screen="home" class="active" aria-label="Home" title="Home">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l8-7 8 7"/><path d="M6 10.5V19a1 1 0 001 1h3.5v-4.5a1.5 1.5 0 011.5-1.5h0a1.5 1.5 0 011.5 1.5V20H17a1 1 0 001-1v-8.5"/></svg>
+          <span class="tab-label">Home</span>
+        </button>
+        <button data-screen="acct-list" aria-label="Accounts" title="Accounts">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2.5h6a1 1 0 011 1v1a1 1 0 01-1 1H9a1 1 0 01-1-1v-1a1 1 0 011-1z"/><path d="M9 12h6M9 16h4"/></svg>
+          <span class="tab-label">Accounts</span>
+        </button>
+        <button data-screen="transfer" aria-label="Move Money" title="Move Money">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7h12l-4-4m4 4l-4 4"/><path d="M16 17H4l4 4m-4-4l4-4"/></svg>
+          <span class="tab-label">Move</span>
+        </button>
+        <button data-screen="cards" aria-label="Cards" title="Cards">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></svg>
+          <span class="tab-label">Cards</span>
+        </button>
+        <button data-screen="profile" aria-label="Profile" title="Profile">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 00-16 0"/></svg>
+          <span class="tab-label">Profile</span>
+        </button>
+      </nav>
+
+      <div class="home-indicator-wrap" id="home-indicator"></div>
+
+      <!-- Loading overlay -->
+      <div id="loading" class="loading-overlay" hidden>
+        <div class="loading-card">
+          <div class="logo-spinner-wrap">
+            <span class="logo-orbit"></span>
+            <img class="loading-logo" src="https://res.cloudinary.com/darhndmms/image/upload/v1771652385/images_ymupdp.png" alt="Chase" />
+          </div>
+          <p id="loading-text">Loading secure session...</p>
+          <div class="skeleton"></div>
+          <div class="skeleton short"></div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" hidden>Action completed</div>
+    </div>
+
+    <script>
+      (function(){
+        var s = document.createElement('script');
+        s.src = './app.js?_=' + Date.now();
+        document.body.appendChild(s);
+      })();
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js');
+      }
+    </script>
+  </body>
+</html>
