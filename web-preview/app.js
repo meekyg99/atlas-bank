@@ -220,9 +220,16 @@ function getOtpCode() {
 
 /* ── Sign In ── */
 document.getElementById('btn-signin').addEventListener('click', () => {
-  const email = document.getElementById('email').value.trim();
+  const username = document.getElementById('username').value.trim();
   const pwd = document.getElementById('password').value.trim();
-  if (!email || !pwd) return;
+  if (!username || !pwd) {
+    showToast('Enter your username and password');
+    return;
+  }
+  if (username.includes('@')) {
+    showToast('Use your username (not email)');
+    return;
+  }
   withLoading('Signing in securely…', () => show('mfa'), 'Awaiting verification');
 });
 
@@ -247,6 +254,10 @@ const bankNames = {
 
 /* ── Transfer: step 1 → step 2 ── */
 document.getElementById('btn-send').addEventListener('click', () => {
+  if (document.getElementById('btn-send').disabled) {
+    showToast('Transfers on hold — please file your taxes');
+    return;
+  }
   const bank   = document.getElementById('transfer-bank').value;
   const name   = document.getElementById('recipient-name').value.trim();
   const acct   = document.getElementById('recipient-acct').value.trim();
@@ -311,7 +322,7 @@ if (btnViewPan && cardPan) {
 document.getElementById('btn-signout').addEventListener('click', () => {
   withLoading('Signing out…', () => {
     show('login');
-    document.getElementById('email').value = '';
+    document.getElementById('username').value = '';
     document.getElementById('password').value = '';
     document.querySelectorAll('.otp-input').forEach(i => i.value = '');
   }, '');
@@ -352,11 +363,22 @@ document.getElementById('btn-acct-back').addEventListener('click', () => {
 document.getElementById('btn-profile-signout').addEventListener('click', () => {
   withLoading('Signing out…', () => {
     show('login');
-    document.getElementById('email').value = '';
+    document.getElementById('username').value = '';
     document.getElementById('password').value = '';
     document.querySelectorAll('.otp-input').forEach(i => i.value = '');
   }, '');
 });
+
+/* ── Face ID sign in ── */
+const faceIdBtn = document.getElementById('btn-faceid');
+if (faceIdBtn) {
+  faceIdBtn.addEventListener('click', () => {
+    withLoading('Authenticating with Face ID…', () => {
+      show('mfa');
+      showToast('Face ID approved');
+    }, 'Awaiting verification');
+  });
+}
 
 /* ── Init ── */
 show('login');

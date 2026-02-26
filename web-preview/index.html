@@ -43,8 +43,8 @@
           <h2 class="auth-title">Welcome back</h2>
           <p class="muted">Sign in to your Chase account</p>
         </div>
-        <label>Email</label>
-        <input id="email" type="email" placeholder="name@example.com" />
+        <label>Username</label>
+        <input id="username" type="text" placeholder="your username" autocapitalize="none" autocomplete="username" />
         <label>Password</label>
         <input id="password" type="password" placeholder="••••••••" />
         <div class="row-mini">
@@ -52,6 +52,10 @@
           <a href="#" class="link">Forgot password?</a>
         </div>
         <button id="btn-signin" class="primary">Sign In</button>
+        <button id="btn-faceid" class="secondary faceid-btn" type="button">
+          <span class="faceid-icon" aria-hidden="true">😊</span>
+          <span>Sign in with Face ID</span>
+        </button>
         <p class="center muted" style="margin-top:14px">Don't have an account? <a href="#" class="link">Create one</a></p>
       </main>
 
@@ -83,10 +87,10 @@
           <div class="hero-top">
             <div>
               <p class="hero-label">Total portfolio</p>
-              <h2 class="hero-balance">$1,287,432.89</h2>
+              <h2 class="hero-balance">$1,017,832.31</h2>
               <div class="hero-delta">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="3"><path d="M18 15l-6-6-6 6"/></svg>
-                <span>+$14,820.50 &nbsp;<span style="opacity:.7">this month</span></span>
+                <span>+$4,820.50 &nbsp;<span style="opacity:.7">this month</span></span>
               </div>
             </div>
             <div class="hero-badge">PRIVATE</div>
@@ -110,7 +114,7 @@
             </div>
           </div>
           <div class="hero-accounts-strip">
-            <div class="hero-acct-pill"><span class="hap-dot" style="background:#60a5fa"></span>Checking <strong>$752K</strong></div>
+            <div class="hero-acct-pill"><span class="hap-dot" style="background:#60a5fa"></span>Checking <strong>$753K</strong></div>
             <div class="hero-acct-pill"><span class="hap-dot" style="background:#34d399"></span>Savings <strong>$246K</strong></div>
             <div class="hero-acct-pill"><span class="hap-dot" style="background:#f59e0b"></span>More <strong>+3</strong></div>
           </div>
@@ -151,7 +155,7 @@
       <!-- ===== ACCOUNTS LIST ===== -->
       <main id="screen-acct-list" class="screen">
         <h2 class="screen-title">My Accounts</h2>
-        <p class="muted" style="margin-bottom:8px">Total &mdash; <strong style="color:var(--text)">$1,287,432.89</strong></p>
+        <p class="muted" style="margin-bottom:8px">Total &mdash; <strong style="color:var(--text)">$1,017,832.31</strong></p>
 
         <div class="acct-list-group">
           <p class="date-label" style="margin-bottom:6px">Deposit accounts</p>
@@ -212,6 +216,15 @@
       <main id="screen-transfer" class="screen">
         <h2 class="screen-title">Send Money</h2>
 
+        <!-- Tax filing caution -->
+        <div class="transfer-caution">
+          <div class="caution-icon">⚠️</div>
+          <div class="caution-content">
+            <strong>Transfers temporarily unavailable</strong>
+            <p>We are unable to process transfers at this time because your tax documents have not been filed. Please file your taxes or contact your tax advisor to resolve this hold.</p>
+          </div>
+        </div>
+
         <!-- Step 1: Bank & Recipient -->
         <div id="transfer-step-1">
           <label>Select bank</label>
@@ -251,7 +264,7 @@
           <label>Note (optional)</label>
           <input id="note" placeholder="What’s it for?" />
 
-          <button id="btn-send" class="primary" style="margin-top:16px">Continue →</button>
+          <button id="btn-send" class="primary" style="margin-top:16px" disabled>Continue →</button>
         </div>
 
         <!-- Step 2: Processing / Scheduled confirmation -->
