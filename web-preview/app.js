@@ -152,14 +152,14 @@ function show(screenName) {
   if (screenName === 'transfer') {
     document.getElementById('transfer-step-1').hidden = false;
     document.getElementById('transfer-step-2').hidden = true;
-    document.getElementById('tax-hold-overlay').hidden = true;
+    document.getElementById('tax-hold-overlay').hidden = !taxHold;
   }
 
   // Always reset Zelle screen to step-1 when navigating to it
   if (screenName === 'zelle') {
     document.getElementById('zelle-step-1').hidden = false;
     document.getElementById('zelle-step-2').hidden = true;
-    document.getElementById('zelle-tax-hold-overlay').hidden = true;
+    document.getElementById('zelle-tax-hold-overlay').hidden = !taxHold;
   }
 
   [...tabs.querySelectorAll('button[data-screen]')].forEach((btn) => {
