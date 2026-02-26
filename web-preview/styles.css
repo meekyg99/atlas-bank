@@ -498,6 +498,67 @@ button.secondary {
   padding: 14px;
   margin-bottom: 4px;
 }
+
+/* ── Tax hold modal overlay ── */
+.tax-hold-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: fadeIn 0.2s ease;
+}
+.tax-hold-modal {
+  background: #fff;
+  border-radius: 20px;
+  padding: 28px 24px 24px;
+  max-width: 360px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 24px 48px rgba(0,0,0,.25);
+  animation: slideUp 0.3s ease;
+}
+.tax-hold-modal .caution-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+.tax-hold-modal strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: #92400e;
+  margin-bottom: 8px;
+}
+.tax-hold-modal p {
+  font-size: 13.5px;
+  color: #78350f;
+  line-height: 1.6;
+  margin-bottom: 4px;
+}
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Zelle brand ── */
+.zelle-brand {
+  color: #6d1ed4;
+  font-weight: 800;
+}
+.zelle-btn {
+  background: #6d1ed4 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
 .caution-icon {
   font-size: 22px;
   flex-shrink: 0;

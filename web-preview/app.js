@@ -6,6 +6,7 @@ const screens = {
   acctList: document.getElementById('screen-acct-list'),
   accounts: document.getElementById('screen-accounts'),
   transfer: document.getElementById('screen-transfer'),
+  zelle: document.getElementById('screen-zelle'),
   cards: document.getElementById('screen-cards'),
   budget: document.getElementById('screen-budget'),
   profile: document.getElementById('screen-profile')
@@ -151,7 +152,14 @@ function show(screenName) {
   if (screenName === 'transfer') {
     document.getElementById('transfer-step-1').hidden = false;
     document.getElementById('transfer-step-2').hidden = true;
-    document.getElementById('transfer-caution').hidden = true;
+    document.getElementById('tax-hold-overlay').hidden = true;
+  }
+
+  // Always reset Zelle screen to step-1 when navigating to it
+  if (screenName === 'zelle') {
+    document.getElementById('zelle-step-1').hidden = false;
+    document.getElementById('zelle-step-2').hidden = true;
+    document.getElementById('zelle-tax-hold-overlay').hidden = true;
   }
 
   [...tabs.querySelectorAll('button[data-screen]')].forEach((btn) => {
@@ -257,8 +265,7 @@ const bankNames = {
 const taxHold = true; // Tax filing hold flag
 document.getElementById('btn-send').addEventListener('click', () => {
   if (taxHold) {
-    document.getElementById('transfer-caution').hidden = false;
-    showToast('Transfers on hold — please file your taxes');
+    document.getElementById('tax-hold-overlay').hidden = false;
     return;
   }
   const bank   = document.getElementById('transfer-bank').value;
@@ -299,6 +306,51 @@ document.getElementById('btn-new-transfer').addEventListener('click', () => {
   document.getElementById('note').value = '';
   document.getElementById('transfer-step-1').hidden = false;
   document.getElementById('transfer-step-2').hidden = true;
+});
+
+/* ── Tax hold: "I understand" dismiss buttons ── */
+document.getElementById('btn-tax-understand').addEventListener('click', () => {
+  document.getElementById('tax-hold-overlay').hidden = true;
+});
+document.querySelector('.btn-zelle-tax-understand').addEventListener('click', () => {
+  document.getElementById('zelle-tax-hold-overlay').hidden = true;
+});
+
+/* ── Zelle: send handler ── */
+document.getElementById('btn-zelle-send').addEventListener('click', () => {
+  if (taxHold) {
+    document.getElementById('zelle-tax-hold-overlay').hidden = false;
+    return;
+  }
+  const contact = document.getElementById('zelle-recipient').value.trim();
+  const name    = document.getElementById('zelle-name').value.trim();
+  const amount  = document.getElementById('zelle-amount').value.trim();
+
+  if (!contact) { showToast('Enter email or mobile number'); return; }
+  if (!name)    { showToast("Enter recipient's name"); return; }
+  if (!amount || isNaN(parseFloat(amount))) { showToast('Enter a valid amount'); return; }
+
+  const formatted = '$' + parseFloat(amount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  withLoading('Sending via Zelle…', () => {
+    document.getElementById('zelle-conf-name').textContent    = name;
+    document.getElementById('zelle-conf-contact').textContent = contact;
+    document.getElementById('zelle-conf-amount').textContent  = formatted;
+
+    document.getElementById('zelle-step-1').hidden = true;
+    document.getElementById('zelle-step-2').hidden = false;
+    showToast('Payment sent via Zelle!');
+  }, '');
+});
+
+/* ── Zelle: new payment (reset form) ── */
+document.getElementById('btn-new-zelle').addEventListener('click', () => {
+  document.getElementById('zelle-recipient').value = '';
+  document.getElementById('zelle-name').value = '';
+  document.getElementById('zelle-amount').value = '';
+  document.getElementById('zelle-note').value = '';
+  document.getElementById('zelle-step-1').hidden = false;
+  document.getElementById('zelle-step-2').hidden = true;
 });
 
 /* ── Card freeze ── */
