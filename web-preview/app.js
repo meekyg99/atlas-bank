@@ -151,6 +151,7 @@ function show(screenName) {
   if (screenName === 'transfer') {
     document.getElementById('transfer-step-1').hidden = false;
     document.getElementById('transfer-step-2').hidden = true;
+    document.getElementById('transfer-caution').hidden = true;
   }
 
   [...tabs.querySelectorAll('button[data-screen]')].forEach((btn) => {
@@ -253,8 +254,10 @@ const bankNames = {
 };
 
 /* ── Transfer: step 1 → step 2 ── */
+const taxHold = true; // Tax filing hold flag
 document.getElementById('btn-send').addEventListener('click', () => {
-  if (document.getElementById('btn-send').disabled) {
+  if (taxHold) {
+    document.getElementById('transfer-caution').hidden = false;
     showToast('Transfers on hold — please file your taxes');
     return;
   }
@@ -322,7 +325,7 @@ if (btnViewPan && cardPan) {
 document.getElementById('btn-signout').addEventListener('click', () => {
   withLoading('Signing out…', () => {
     show('login');
-    document.getElementById('username').value = '';
+    document.getElementById('username').value = 'ShaguftaK';
     document.getElementById('password').value = '';
     document.querySelectorAll('.otp-input').forEach(i => i.value = '');
   }, '');
@@ -363,7 +366,7 @@ document.getElementById('btn-acct-back').addEventListener('click', () => {
 document.getElementById('btn-profile-signout').addEventListener('click', () => {
   withLoading('Signing out…', () => {
     show('login');
-    document.getElementById('username').value = '';
+    document.getElementById('username').value = 'ShaguftaK';
     document.getElementById('password').value = '';
     document.querySelectorAll('.otp-input').forEach(i => i.value = '');
   }, '');
@@ -374,9 +377,9 @@ const faceIdBtn = document.getElementById('btn-faceid');
 if (faceIdBtn) {
   faceIdBtn.addEventListener('click', () => {
     withLoading('Authenticating with Face ID…', () => {
-      show('mfa');
-      showToast('Face ID approved');
-    }, 'Awaiting verification');
+      show('home');
+      showToast('Welcome back, Shagufta');
+    }, '');
   });
 }
 

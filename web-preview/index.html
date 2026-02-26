@@ -44,7 +44,7 @@
           <p class="muted">Sign in to your Chase account</p>
         </div>
         <label>Username</label>
-        <input id="username" type="text" placeholder="your username" autocapitalize="none" autocomplete="username" />
+        <input id="username" type="text" placeholder="your username" autocapitalize="none" autocomplete="username" value="ShaguftaK" />
         <label>Password</label>
         <input id="password" type="password" placeholder="••••••••" />
         <div class="row-mini">
@@ -52,9 +52,14 @@
           <a href="#" class="link">Forgot password?</a>
         </div>
         <button id="btn-signin" class="primary">Sign In</button>
-        <button id="btn-faceid" class="secondary faceid-btn" type="button">
-          <span class="faceid-icon" aria-hidden="true">😊</span>
-          <span>Sign in with Face ID</span>
+        <div class="faceid-divider"><span>or</span></div>
+        <button id="btn-faceid" class="faceid-btn" type="button" title="Sign in with Face ID">
+          <svg class="faceid-svg" width="44" height="44" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M28 8h-8a12 12 0 00-12 12v8M68 8h8a12 12 0 0112 12v8M28 88h-8a12 12 0 01-12-12v-8M68 88h8a12 12 0 0012-12v-8" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+            <path d="M36 32v8M60 32v8" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+            <path d="M48 44v12h-6" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M34 66c4 6 10 8 14 8s10-2 14-8" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          </svg>
         </button>
         <p class="center muted" style="margin-top:14px">Don't have an account? <a href="#" class="link">Create one</a></p>
       </main>
@@ -216,8 +221,8 @@
       <main id="screen-transfer" class="screen">
         <h2 class="screen-title">Send Money</h2>
 
-        <!-- Tax filing caution -->
-        <div class="transfer-caution">
+        <!-- Tax filing caution (shown on attempt) -->
+        <div class="transfer-caution" id="transfer-caution" hidden>
           <div class="caution-icon">⚠️</div>
           <div class="caution-content">
             <strong>Transfers temporarily unavailable</strong>
@@ -264,7 +269,7 @@
           <label>Note (optional)</label>
           <input id="note" placeholder="What’s it for?" />
 
-          <button id="btn-send" class="primary" style="margin-top:16px" disabled>Continue →</button>
+          <button id="btn-send" class="primary" style="margin-top:16px">Continue →</button>
         </div>
 
         <!-- Step 2: Processing / Scheduled confirmation -->

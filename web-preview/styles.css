@@ -98,23 +98,47 @@ h1 { font-size: 17px; color: var(--primary); font-weight: 700; letter-spacing: -
 .auth-title { font-size: 22px; font-weight: 700; margin-bottom: 6px; letter-spacing: -.03em; }
 .mfa-icon { font-size: 44px; margin-bottom: 10px; }
 .center { text-align: center; }
-.faceid-btn {
-  display: inline-flex;
+.faceid-divider {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 8px;
+  gap: 12px;
+  margin: 12px 0 4px;
 }
-.faceid-icon {
-  width: 22px;
-  height: 22px;
-  border-radius: 8px;
-  background: #e0ecff;
-  color: var(--primary);
-  display: inline-flex;
+.faceid-divider::before,
+.faceid-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #d1d5db;
+}
+.faceid-divider span {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.faceid-btn {
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  background: #fff;
+  border: 1.5px solid #d1d5db;
+  color: var(--primary);
+  margin: 4px auto 0;
+  padding: 0;
+  cursor: pointer;
+  transition: transform .12s, border-color .2s, box-shadow .2s;
+}
+.faceid-btn:active {
+  transform: scale(.94);
+  border-color: var(--primary-2);
+  box-shadow: 0 0 0 3px rgba(31,87,214,.14);
+}
+.faceid-svg {
+  width: 38px;
+  height: 38px;
 }
 
 /* OTP inputs */
@@ -492,13 +516,6 @@ button.secondary {
   color: #78350f;
   line-height: 1.5;
 }
-button.primary:disabled {
-  opacity: .45;
-  cursor: not-allowed;
-  pointer-events: none;
-  filter: grayscale(.3);
-}
-
 /* ── Transfer: bank select ── */
 .bank-select-wrap {
   position: relative;
