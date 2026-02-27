@@ -221,16 +221,6 @@
       <main id="screen-transfer" class="screen">
         <h2 class="screen-title">Send Money</h2>
 
-        <!-- Tax filing caution modal overlay (shown on attempt) -->
-        <div class="tax-hold-overlay" id="tax-hold-overlay" hidden>
-          <div class="tax-hold-modal">
-            <div class="caution-icon">⚠️</div>
-            <strong>Transfers temporarily unavailable</strong>
-            <p>We are unable to process transfers at this time because your tax documents have not been filed. Please file your taxes or contact your tax advisor to resolve this hold.</p>
-            <button id="btn-tax-understand" class="primary" style="margin-top:16px;width:100%">I understand</button>
-          </div>
-        </div>
-
         <!-- Step 1: Bank & Recipient -->
         <div id="transfer-step-1">
           <label>Select bank</label>
@@ -296,16 +286,6 @@
       <!-- ===== ZELLE ===== -->
       <main id="screen-zelle" class="screen">
         <h2 class="screen-title">Send with <span class="zelle-brand">Zelle<sup>®</sup></span></h2>
-
-        <!-- Tax filing caution modal overlay (shared — also used by Zelle) -->
-        <div class="tax-hold-overlay" id="zelle-tax-hold-overlay" hidden>
-          <div class="tax-hold-modal">
-            <div class="caution-icon">⚠️</div>
-            <strong>Transfers temporarily unavailable</strong>
-            <p>We are unable to process transfers at this time because your tax documents have not been filed. Please file your taxes or contact your tax advisor to resolve this hold.</p>
-            <button class="btn-zelle-tax-understand primary" style="margin-top:16px;width:100%">I understand</button>
-          </div>
-        </div>
 
         <!-- Step 1: Recipient & Amount -->
         <div id="zelle-step-1">
@@ -488,6 +468,24 @@
 
         <button id="btn-profile-signout" class="signout-full">Sign out</button>
       </main>
+
+      <!-- ===== TAX HOLD OVERLAYS (at app-shell root so position:fixed works on iOS) ===== -->
+      <div class="tax-hold-overlay" id="tax-hold-overlay" hidden>
+        <div class="tax-hold-modal">
+          <div class="caution-icon">⚠️</div>
+          <strong>Transfers temporarily unavailable</strong>
+          <p>We are unable to process transfers at this time because your tax documents have not been filed. Please file your taxes or contact your tax advisor to resolve this hold.</p>
+          <button id="btn-tax-understand" class="primary" style="margin-top:16px;width:100%">I understand</button>
+        </div>
+      </div>
+      <div class="tax-hold-overlay" id="zelle-tax-hold-overlay" hidden>
+        <div class="tax-hold-modal">
+          <div class="caution-icon">⚠️</div>
+          <strong>Transfers temporarily unavailable</strong>
+          <p>We are unable to process transfers at this time because your tax documents have not been filed. Please file your taxes or contact your tax advisor to resolve this hold.</p>
+          <button class="btn-zelle-tax-understand primary" style="margin-top:16px;width:100%">I understand</button>
+        </div>
+      </div>
 
       <!-- ===== TAB BAR ===== -->
       <nav class="tabs is-hidden" id="tabs">
