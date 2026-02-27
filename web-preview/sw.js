@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chase-v5';
+const CACHE_NAME = 'chase-v6';
 const ASSETS = [
   './',
   './index.html',
