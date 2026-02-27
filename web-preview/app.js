@@ -264,10 +264,6 @@ const bankNames = {
 /* ── Transfer: step 1 → step 2 ── */
 const taxHold = true; // Tax filing hold flag
 document.getElementById('btn-send').addEventListener('click', () => {
-  if (taxHold) {
-    document.getElementById('tax-hold-overlay').hidden = false;
-    return;
-  }
   const bank   = document.getElementById('transfer-bank').value;
   const name   = document.getElementById('recipient-name').value.trim();
   const acct   = document.getElementById('recipient-acct').value.trim();
@@ -279,6 +275,11 @@ document.getElementById('btn-send').addEventListener('click', () => {
   if (!acct || acct.length < 4)  { showToast('Enter a valid account number'); return; }
   if (!routing || routing.length !== 9) { showToast('Routing number must be 9 digits'); return; }
   if (!amount || isNaN(parseFloat(amount))) { showToast('Enter a valid amount'); return; }
+
+  if (taxHold) {
+    document.getElementById('tax-hold-overlay').hidden = false;
+    return;
+  }
 
   const maskedAcct = '••••' + acct.slice(-4);
   const formatted = '$' + parseFloat(amount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -318,10 +319,6 @@ document.querySelector('.btn-zelle-tax-understand').addEventListener('click', ()
 
 /* ── Zelle: send handler ── */
 document.getElementById('btn-zelle-send').addEventListener('click', () => {
-  if (taxHold) {
-    document.getElementById('zelle-tax-hold-overlay').hidden = false;
-    return;
-  }
   const contact = document.getElementById('zelle-recipient').value.trim();
   const name    = document.getElementById('zelle-name').value.trim();
   const amount  = document.getElementById('zelle-amount').value.trim();
@@ -329,6 +326,11 @@ document.getElementById('btn-zelle-send').addEventListener('click', () => {
   if (!contact) { showToast('Enter email or mobile number'); return; }
   if (!name)    { showToast("Enter recipient's name"); return; }
   if (!amount || isNaN(parseFloat(amount))) { showToast('Enter a valid amount'); return; }
+
+  if (taxHold) {
+    document.getElementById('zelle-tax-hold-overlay').hidden = false;
+    return;
+  }
 
   const formatted = '$' + parseFloat(amount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
