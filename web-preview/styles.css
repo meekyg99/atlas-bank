@@ -500,6 +500,9 @@ button.secondary {
 }
 
 /* ── Tax hold modal overlay ── */
+.tax-hold-overlay[hidden] {
+  display: none !important;
+}
 .tax-hold-overlay {
   position: fixed;
   inset: 0;
