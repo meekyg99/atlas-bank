@@ -138,6 +138,12 @@ function withLoading(text, task, afterStatus = '') {
 function show(screenName) {
   Object.values(screens).forEach((el) => el && el.classList.remove('active'));
 
+  // Always dismiss tax-hold overlays when navigating anywhere
+  const o1 = document.getElementById('tax-hold-overlay');
+  const o2 = document.getElementById('zelle-tax-hold-overlay');
+  if (o1) o1.hidden = true;
+  if (o2) o2.hidden = true;
+
   // Support both camelCase key and hyphenated name
   const key = screenName === 'acct-list' ? 'acctList' : screenName;
   const target = screens[key];
@@ -152,14 +158,12 @@ function show(screenName) {
   if (screenName === 'transfer') {
     document.getElementById('transfer-step-1').hidden = false;
     document.getElementById('transfer-step-2').hidden = true;
-    document.getElementById('tax-hold-overlay').hidden = true;
   }
 
   // Always reset Zelle screen to step-1 when navigating to it
   if (screenName === 'zelle') {
     document.getElementById('zelle-step-1').hidden = false;
     document.getElementById('zelle-step-2').hidden = true;
-    document.getElementById('zelle-tax-hold-overlay').hidden = true;
   }
 
   [...tabs.querySelectorAll('button[data-screen]')].forEach((btn) => {
