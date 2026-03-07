@@ -6,6 +6,11 @@ final class MockAPIClient: APIClient {
         return SignInResponse(requiresMFA: true)
     }
 
+    func signUp(email: String, username: String, password: String) async throws -> SignUpResponse {
+        try await Task.sleep(nanoseconds: 400_000_000)
+        return SignUpResponse(requiresMFA: true, username: username)
+    }
+
     func verifyMFA(code: String) async throws -> Bool {
         try await Task.sleep(nanoseconds: 250_000_000)
         return code.count == 6

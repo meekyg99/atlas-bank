@@ -6,7 +6,11 @@ struct RootView: View {
     var body: some View {
         Group {
             if !appVM.isAuthenticated {
-                LoginView()
+                if appVM.showSignUp {
+                    SignUpView()
+                } else {
+                    LoginView()
+                }
             } else if appVM.requiresMFA {
                 MFAVerificationView()
             } else {

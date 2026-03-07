@@ -13,6 +13,12 @@ final class LiveAPIClient: APIClient {
         return SignInResponse(requiresMFA: true)
     }
 
+    func signUp(email: String, username: String, password: String) async throws -> SignUpResponse {
+        _ = baseURL
+        // TODO: Wire to Auth service sign-up endpoint.
+        return SignUpResponse(requiresMFA: true, username: username)
+    }
+
     func verifyMFA(code: String) async throws -> Bool {
         _ = baseURL
         // TODO: Wire to MFA endpoint.

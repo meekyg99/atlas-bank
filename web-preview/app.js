@@ -1,6 +1,7 @@
 /* ── DOM refs ── */
 const screens = {
   login: document.getElementById('screen-login'),
+  signup: document.getElementById('screen-signup'),
   mfa: document.getElementById('screen-mfa'),
   home: document.getElementById('screen-home'),
   acctList: document.getElementById('screen-acct-list'),
@@ -149,7 +150,7 @@ function show(screenName) {
   const target = screens[key];
   if (target) target.classList.add('active');
 
-  const isAuth = screenName === 'login' || screenName === 'mfa';
+  const isAuth = screenName === 'login' || screenName === 'signup' || screenName === 'mfa';
   if (tabs) tabs.classList.toggle('is-hidden', isAuth);
   if (appHeader) appHeader.classList.toggle('is-hidden', isAuth);
   if (homeIndicator) homeIndicator.classList.toggle('is-hidden', isAuth);
@@ -243,7 +244,12 @@ document.getElementById('btn-signin').addEventListener('click', () => {
     showToast('Use your username (not email)');
     return;
   }
-  withLoading('Signing in securely…', () => show('mfa'), 'Awaiting verification');
+  currentUser.username = username;
+  currentUser.firstName = username.charAt(0).toUpperCase() + username.slice(1);
+  withLoading('Signing in securely…', () => {
+    updateProfileUI();
+    show('mfa');
+  }, 'Awaiting verification');
 });
 
 /* ── MFA Verify ── */
@@ -251,10 +257,78 @@ document.getElementById('btn-verify').addEventListener('click', () => {
   const code = getOtpCode();
   if (code.length === 6) {
     withLoading('Verifying identity…', () => {
+      updateProfileUI();
       show('home');
-      showToast('Welcome to Chase, Shagufta');
+      showToast(`Welcome to Chase, ${currentUser.firstName}`);
     }, '');
   }
+});
+
+/* ── Signup / Create account navigation links ── */
+document.getElementById('link-create').addEventListener('click', (e) => {
+  e.preventDefault();
+  show('signup');
+});
+document.getElementById('link-back-login').addEventListener('click', (e) => {
+  e.preventDefault();
+  show('login');
+});
+
+/* ── Current user data (defaults for existing user) ── */
+let currentUser = {
+  firstName: 'Shagufta',
+  username: 'ShaguftaK',
+  email: 'shagufta.khan@email.com'
+};
+
+function updateProfileUI() {
+  const initials = currentUser.firstName
+    .split(' ')
+    .map(w => w[0])
+    .join('')
+    .toUpperCase()
+    .slice(0, 2);
+  const avatarEl = document.getElementById('profile-avatar');
+  const nameEl   = document.getElementById('profile-name');
+  const emailEl  = document.getElementById('profile-email');
+  if (avatarEl) avatarEl.textContent = initials || 'U';
+  if (nameEl)   nameEl.textContent = currentUser.username;
+  if (emailEl)  emailEl.textContent = currentUser.email;
+  if (greetingEl) {
+    const h = new Date().getHours();
+    let g = 'Good evening';
+    if (h < 12) g = 'Good morning';
+    else if (h < 17) g = 'Good afternoon';
+    greetingEl.textContent = `${g}, ${currentUser.firstName} 👋`;
+  }
+}
+
+/* ── Sign Up: create account ── */
+document.getElementById('btn-signup').addEventListener('click', () => {
+  const email   = document.getElementById('signup-email').value.trim();
+  const username = document.getElementById('signup-username').value.trim();
+  const pwd     = document.getElementById('signup-password').value;
+  const confirm = document.getElementById('signup-confirm').value;
+
+  if (!email) { showToast('Enter your email address'); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Enter a valid email address'); return; }
+  if (!username) { showToast('Choose a username'); return; }
+  if (username.length < 3) { showToast('Username must be at least 3 characters'); return; }
+  if (/[^a-zA-Z0-9._-]/.test(username)) { showToast('Username can only contain letters, numbers, dots, hyphens, and underscores'); return; }
+  if (!pwd) { showToast('Create a password'); return; }
+  if (pwd.length < 8) { showToast('Password must be at least 8 characters'); return; }
+  if (pwd !== confirm) { showToast('Passwords do not match'); return; }
+
+  // Derive a display first name from email (before @)
+  const firstName = username.charAt(0).toUpperCase() + username.slice(1);
+
+  currentUser = { firstName, username, email };
+
+  withLoading('Creating your account…', () => {
+    updateProfileUI();
+    show('mfa');
+    showToast('Account created — verify your identity');
+  }, 'Awaiting verification');
 });
 
 /* ── Transfer: bank name map ── */
@@ -435,8 +509,9 @@ const faceIdBtn = document.getElementById('btn-faceid');
 if (faceIdBtn) {
   faceIdBtn.addEventListener('click', () => {
     withLoading('Authenticating with Face ID…', () => {
+      updateProfileUI();
       show('home');
-      showToast('Welcome back, Shagufta');
+      showToast(`Welcome back, ${currentUser.firstName}`);
     }, '');
   });
 }

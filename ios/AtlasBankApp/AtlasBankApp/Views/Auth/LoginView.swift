@@ -57,6 +57,12 @@ struct LoginView: View {
                         .multilineTextAlignment(.center)
                 }
 
+                Button("Don't have an account? Create one") {
+                    appVM.showSignUp = true
+                }
+                .font(.footnote)
+                .foregroundStyle(AtlasTheme.primary)
+
                 Spacer()
             }
             .padding()

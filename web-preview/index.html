@@ -61,7 +61,26 @@
             <path d="M34 66c4 6 10 8 14 8s10-2 14-8" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
           </svg>
         </button>
-        <p class="center muted" style="margin-top:14px">Don't have an account? <a href="#" class="link">Create one</a></p>
+        <p class="center muted" style="margin-top:14px">Don't have an account? <a href="#" id="link-create" class="link">Create one</a></p>
+      </main>
+
+      <!-- ===== SIGN UP ===== -->
+      <main id="screen-signup" class="screen">
+        <div class="auth-logo-area">
+          <img class="auth-logo" src="https://res.cloudinary.com/darhndmms/image/upload/v1771652385/images_ymupdp.png" alt="Chase" />
+          <h2 class="auth-title">Create your profile</h2>
+          <p class="muted">Use an email, password, and a unique username.</p>
+        </div>
+        <label>Email</label>
+        <input id="signup-email" type="email" placeholder="you@email.com" autocapitalize="none" autocomplete="email" />
+        <label>Username</label>
+        <input id="signup-username" type="text" placeholder="choose a username" autocapitalize="none" autocomplete="username" />
+        <label>Password</label>
+        <input id="signup-password" type="password" placeholder="Create a password" autocomplete="new-password" />
+        <label>Confirm password</label>
+        <input id="signup-confirm" type="password" placeholder="Re-enter password" autocomplete="new-password" />
+        <button id="btn-signup" class="primary">Create account</button>
+        <p class="center muted" style="margin-top:14px">Already have an account? <a href="#" id="link-back-login" class="link">Sign in</a></p>
       </main>
 
       <!-- ===== MFA ===== -->
@@ -434,10 +453,10 @@
       <main id="screen-profile" class="screen">
         <!-- Profile hero -->
         <div class="profile-hero">
-          <div class="profile-avatar">SK</div>
+          <div class="profile-avatar" id="profile-avatar">SK</div>
           <div>
-            <h2 style="font-size:20px;font-weight:800">Shagufta Khan</h2>
-            <p class="muted">shagufta.khan@email.com</p>
+            <h2 id="profile-name" style="font-size:20px;font-weight:800">Shagufta Khan</h2>
+            <p class="muted" id="profile-email">shagufta.khan@email.com</p>
             <span class="profile-tier-badge">Private Client ★</span>
           </div>
         </div>
